@@ -1,0 +1,403 @@
+@import "tailwindcss";
+
+/* Brand tokens. Colour pairs were checked for WCAG 2.2 AA contrast (see docs/decisions.md). */
+@theme {
+  --color-primary: #1f4e5f;
+  --color-primary-deep: #173c49;
+  --color-accent: #e9b44c;
+  --color-accent-hover: #f2c46d;
+  --color-bg: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-ink: #1d2a30;
+  --color-muted: #4f5e65;
+  --color-rule: #ddd8cc;
+  --color-error: #9b2c2c;
+  --color-ok: #1f5c3a;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  color: var(--color-primary);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: 3px;
+}
+
+/* Keyboard focus is always visible. */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 60;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  transition: top 200ms ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Buttons: hover and focus states with smooth transitions. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-deep);
+  box-shadow: 0 10px 20px -10px rgb(23 60 73 / 0.7);
+}
+.btn-accent {
+  background: var(--color-accent);
+  color: var(--color-primary);
+}
+.btn-accent:hover {
+  background: var(--color-accent-hover);
+  box-shadow: 0 10px 20px -10px rgb(233 180 76 / 0.8);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.btn-ghost:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Navigation: underline grows on hover and focus. */
+.nav-link {
+  position: relative;
+  color: var(--color-ink);
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Cards lift slightly on hover. */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: 16px;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px -22px rgb(31 78 95 / 0.55);
+}
+
+/* Scroll-in reveal. Hidden only after the observer is armed, so no-JS visitors see everything. */
+.reveal-armed {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 600ms ease,
+    transform 600ms ease;
+}
+.reveal-armed.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Quote calculator and form controls */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--color-rule);
+  border-radius: 999px;
+  background: var(--color-surface);
+  cursor: pointer;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.chip:hover {
+  border-color: var(--color-primary);
+}
+.chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.chip:has(input:checked) {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+.chip:has(input:focus-visible) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.field-label {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid #b9b4a8;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--color-primary);
+}
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.field [aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+.field-hint {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+.field-error,
+.notice-error {
+  color: var(--color-error);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.notice-ok {
+  color: var(--color-ok);
+  font-weight: 600;
+  background: #e5f1e9;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+.notice-error {
+  background: #fbeaea;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+.consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.95rem;
+}
+.consent input {
+  width: 22px;
+  height: 22px;
+  margin-top: 0.15rem;
+  accent-color: var(--color-primary);
+}
+.estimate {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 14px;
+  background: #f1efe8;
+  border: 1px solid var(--color-rule);
+}
+.estimate-total {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin: 0.2rem 0;
+}
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Tables */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.compare-table th,
+.compare-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+.compare-table thead th {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+.compare-table tbody th {
+  font-weight: 600;
+}
+.compare-table .highlight {
+  background: #fdf4df;
+  font-weight: 600;
+}
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 14px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-surface);
+}
+
+/* Mobile call bar: always one tap from the phone number on small screens. */
+.call-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-rule);
+}
+@media (min-width: 768px) {
+  .call-bar {
+    display: none;
+  }
+}
+.with-call-bar {
+  padding-bottom: 5rem;
+}
+@media (min-width: 768px) {
+  .with-call-bar {
+    padding-bottom: 0;
+  }
+}
+
+/* Reduced motion: keep fades, drop movement and hover lifts. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-armed {
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+  .btn:hover,
+  .btn:active,
+  .card-hover:hover {
+    transform: none;
+  }
+  .nav-link::after,
+  .chip,
+  .field input,
+  .field select,
+  .field textarea,
+  .skip-link {
+    transition-duration: 1ms;
+  }
+}
