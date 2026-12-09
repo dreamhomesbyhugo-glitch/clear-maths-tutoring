@@ -4,7 +4,7 @@
 import type { Enquiry } from "@/lib/enquiry";
 
 // Test capture endpoint from the brief. Override with LEAD_CAPTURE_URL if it changes.
-export const DEFAULT_CAPTURE_URL = "https://aiinercircle.academy/api/capture/a2251690";
+export const DEFAULT_CAPTURE_URL = "https://aiinnercircle.academy/api/capture/a2251690";
 
 export type DeliveryConfig = {
   resendApiKey: string | undefined;
