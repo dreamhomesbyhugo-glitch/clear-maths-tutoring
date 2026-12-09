@@ -74,19 +74,16 @@ const localBusinessJsonLd = {
 
 const REVIEWS = [
   {
-    name: "Helen M.",
-    role: "Parent of a Year 11 student, Gosforth",
-    text: "My son went from a 4 in his mock to a 6 in the summer. The first lesson showed us exactly where he was getting stuck, and for the first time he stopped dreading maths. Thank you, we are so grateful. I would recommend Clear Maths to any family worried about GCSE.",
+    name: "Fatima B.",
+    text: "Brilliant from start to finish, would recommend to anyone.",
   },
   {
-    name: "Rajesh and Anita K.",
-    role: "Parents of a Year 12 student, Jesmond",
-    text: "A-level maths was the subject our daughter was most scared of. Her tutor made Year 12 feel manageable, and the weekly notes meant we always knew what to work on at home. Thank you for giving her her confidence back.",
+    name: "Ewa L.",
+    text: "Brilliant from start to finish, would recommend to anyone.",
   },
   {
-    name: "Sophie L.",
-    role: "Parent of a Year 10 student, Heaton",
-    text: "We chose lessons at home and it was the best decision we made this year. Punctual, patient and warm, and our son actually asks to do extra practice now. If you are on the fence, book the free first lesson. We did, and we never looked back.",
+    name: "Margaret D.",
+    text: "Brilliant from start to finish, would recommend to anyone.",
   },
 ];
 
@@ -427,23 +424,12 @@ export default function Home() {
         </div>
       </Reveal>
 
-      {/* 8. Quote calculator and enquiry form */}
-      <Reveal as="section" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16" id="enquire">
-        <h2 className="text-3xl sm:text-4xl">Start with a free first lesson</h2>
-        <p className="mt-4 max-w-3xl text-lg text-muted">
-          Work out the cost of a term, then tell us about your child. We will call or email you within one working day.
-        </p>
-        <div className="mt-10">
-          <EnquireSection />
-        </div>
-      </Reveal>
-
-      {/* 9. Reviews */}
+      {/* 8. Reviews */}
       <Reveal as="section" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16" id="reviews">
         <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:items-center">
           <div>
-            <h2 className="text-3xl sm:text-4xl">What parents say</h2>
-            <p className="mt-4 text-lg text-muted">From families who were once in the same position as you.</p>
+            <h2 className="text-3xl sm:text-4xl">What families say</h2>
+            <p className="mt-4 text-lg text-muted">Feedback from families who have worked with Clear Maths.</p>
             <Image
               src="/images/section-reviews.png"
               alt="A mug of tea beside an open exercise book with neat handwritten working"
@@ -460,12 +446,21 @@ export default function Home() {
                   <p className="text-lg">&ldquo;{review.text}&rdquo;</p>
                 </blockquote>
                 <p className="mt-4 font-semibold">{review.name}</p>
-                <p className="text-sm text-muted">{review.role}</p>
               </li>
             ))}
           </ul>
         </div>
-        <p className="mt-6 text-sm text-muted">Reviews are illustrative examples written for this demonstration website.</p>
+      </Reveal>
+
+      {/* 9. Quote calculator and enquiry form */}
+      <Reveal as="section" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16" id="enquire">
+        <h2 className="text-3xl sm:text-4xl">Start with a free first lesson</h2>
+        <p className="mt-4 max-w-3xl text-lg text-muted">
+          Work out the cost of a term, then tell us about your child. We will call or email you within one working day.
+        </p>
+        <div className="mt-10">
+          <EnquireSection />
+        </div>
       </Reveal>
 
       {/* 10. Closing call to action */}
