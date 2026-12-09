@@ -5,17 +5,17 @@ describe("quote", () => {
   it("prices a GCSE block and deducts the free first lesson", () => {
     const result = quote({ level: "GCSE", lessonsPerWeek: 1, weeks: 8, format: "online" });
     expect(result.lessons).toBe(8);
-    expect(result.firstLessonSavingGBP).toBe(35);
-    expect(result.totalGBP).toBe(8 * 35 - 35);
-    expect(result.monthlyGBP).toBe(4 * 35);
+    expect(result.firstLessonSavingGBP).toBe(28);
+    expect(result.totalGBP).toBe(8 * 28 - 28);
+    expect(result.monthlyGBP).toBe(4 * 28);
     expect(result.billableLessons).toBe(7);
   });
 
   it("prices an A-level block at three lessons a week over 12 weeks", () => {
     const result = quote({ level: "A-level", lessonsPerWeek: 3, weeks: 12, format: "home" });
     expect(result.lessons).toBe(36);
-    expect(result.totalGBP).toBe(36 * 40 - 40);
-    expect(result.monthlyGBP).toBe(3 * 4 * 40);
+    expect(result.totalGBP).toBe(36 * 35 - 35);
+    expect(result.monthlyGBP).toBe(3 * 4 * 35);
   });
 
   it("charges the same for online and at-home lessons", () => {

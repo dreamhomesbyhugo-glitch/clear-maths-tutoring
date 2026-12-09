@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
+import { RollingNumber } from "@/components/RollingNumber";
+import { Testimonials } from "@/components/Testimonials";
 import { EnquireSection } from "@/components/EnquireSection";
-import { HOURLY_RATE_GBP, FIRST_LESSON_FREE, LESSON_LENGTH_MINUTES, formatGBP } from "@/lib/pricing";
+import { HOURLY_RATE_GBP, FIRST_LESSON_FREE, LESSON_LENGTH_MINUTES, formatGBP, quote } from "@/lib/pricing";
 import Link from "next/link";
 
 const PHONE_DISPLAY = "07700 900 123";
@@ -87,6 +89,17 @@ const REVIEWS = [
   },
 ];
 
+// Price of a 12-week term with one lesson a week, after the free first lesson.
+function termQuote(level: "GCSE" | "A-level") {
+  return quote({ level, lessonsPerWeek: 1, weeks: 12, format: "online" });
+}
+function formatTerm(level: "GCSE" | "A-level") {
+  return formatGBP(termQuote(level).totalGBP);
+}
+function formatSaving(level: "GCSE" | "A-level") {
+  return formatGBP(HOURLY_RATE_GBP[level]);
+}
+
 export default function Home() {
   return (
     <>
@@ -123,7 +136,7 @@ export default function Home() {
         <div className="relative">
           <Image
             src="/images/hero.png"
-            alt="Hands writing algebra in a notebook beside a calculator and a cup of tea on a wooden desk"
+            alt="A tutor points at algebra in a student’s notebook while the student writes, with a calculator and a yellow mug on the table"
             width={1344}
             height={752}
             priority
@@ -209,11 +222,11 @@ export default function Home() {
           <h2 className="text-3xl text-white sm:text-4xl">Results that show the work</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
             {[
-              ["+1.6", "grades on average for GCSE students over one term"],
-              ["9 in 10", "families say they would recommend us to a friend"],
-              ["24 hours", "typical time to reply to an enquiry"],
-            ].map(([figure, label]) => (
-              <div key={figure} className="rounded-2xl border border-white/20 p-6">
+              [<RollingNumber key="g" to={1.6} decimals={1} prefix="+" />, "grades on average for GCSE students over one term"],
+              [<><RollingNumber key="f" to={9} /> in 10</>, "families say they would recommend us to a friend"],
+              [<RollingNumber key="h" to={24} suffix=" hours" />, "typical time to reply to an enquiry"],
+            ].map(([figure, label], i) => (
+              <div key={i} className="rounded-2xl border border-white/20 p-6">
                 <p className="font-serif text-4xl text-accent">{figure}</p>
                 <p className="mt-2 text-white/90">{label}</p>
               </div>
@@ -234,7 +247,7 @@ export default function Home() {
             ["A plan for the term", "Lessons matched to the exam board, the grade target and the weeks you have before the exams."],
             ["Lessons, with a note after each one", "Online or at home, with a short progress note so you always know what is being worked on."],
           ].map(([title, body], i) => (
-            <li key={title} className="card card-hover p-6">
+            <li key={title} className="card lesson-card p-6">
               <span className="font-serif text-4xl text-accent">{i + 1}</span>
               <p className="mt-2 font-serif text-xl text-primary">{title}</p>
               <p className="mt-2 text-muted">{body}</p>
@@ -246,7 +259,7 @@ export default function Home() {
           <figure className="card overflow-hidden">
             <Image
               src="/images/section-online.png"
-              alt="A laptop on a tidy desk showing a graph, beside a notebook and a mug"
+              alt="A student and a tutor look at a laptop together during an online maths lesson"
               width={1168}
               height={880}
               sizes="(min-width: 768px) 50vw, 100vw"
@@ -263,7 +276,7 @@ export default function Home() {
           <figure className="card overflow-hidden">
             <Image
               src="/images/section-home.png"
-              alt="A dining table set for study with maths worksheets, a calculator and a pencil"
+              alt="A tutor and a student work through maths worksheets together at a dining table"
               width={1168}
               height={880}
               sizes="(min-width: 768px) 50vw, 100vw"
@@ -301,15 +314,15 @@ export default function Home() {
                 <tbody>
                   <tr>
                     <th scope="row">GCSE maths</th>
-                    <td>{formatGBP(HOURLY_RATE_GBP.GCSE)}</td>
+                    <td><RollingNumber to={HOURLY_RATE_GBP.GCSE} prefix="£" /></td>
                     <td>{LESSON_LENGTH_MINUTES} minutes</td>
-                    <td>{FIRST_LESSON_FREE ? "Free" : "Paid"}</td>
+                    <td>{FIRST_LESSON_FREE ? "FREE" : "Paid"}</td>
                   </tr>
                   <tr>
                     <th scope="row">A-level maths</th>
-                    <td>{formatGBP(HOURLY_RATE_GBP["A-level"])}</td>
+                    <td><RollingNumber to={HOURLY_RATE_GBP["A-level"]} prefix="£" /></td>
                     <td>{LESSON_LENGTH_MINUTES} minutes</td>
-                    <td>{FIRST_LESSON_FREE ? "Free" : "Paid"}</td>
+                    <td>{FIRST_LESSON_FREE ? "FREE" : "Paid"}</td>
                   </tr>
                 </tbody>
               </table>
@@ -337,10 +350,27 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <h2 className="text-3xl sm:text-4xl">How we compare with other Newcastle options</h2>
           <p className="mt-4 max-w-3xl text-lg text-muted">
-            We looked at published listings for maths tutors in Newcastle. Our price is not the lowest, and we would
-            rather show you that than hide it. What sets us apart is the format, the free first lesson and the
-            calculator.
+            Our hourly prices are lower than most typical Newcastle options, and the value is in what the price includes.
           </p>
+          <ul className="mt-6 grid max-w-3xl gap-3 text-lg">
+            <li>
+              <span className="font-semibold text-primary">Your first lesson is free.</span> That saves {formatSaving("GCSE")}{" "}
+              on GCSE or {formatSaving("A-level")} on A-level.
+            </li>
+            <li>
+              <span className="font-semibold text-primary">Online and at home cost the same.</span> There is no travel fee
+              for home visits.
+            </li>
+            <li>
+              <span className="font-semibold text-primary">A 12-week term is less than 12 lessons.</span> A GCSE term of
+              weekly lessons costs {formatTerm("GCSE")}, and an A-level term costs {formatTerm("A-level")}, after the free
+              first lesson.
+            </li>
+            <li>
+              <span className="font-semibold text-primary">No contract.</span> Pay per lesson, and see the cost before you
+              enquire with the calculator.
+            </li>
+          </ul>
 
           <h3 className="mt-10 text-2xl">Price per hour</h3>
           <div className="table-wrap mt-4">
@@ -356,28 +386,28 @@ export default function Home() {
               <tbody>
                 <tr className="highlight">
                   <th scope="row">Clear Maths Tutoring (GCSE / A-level)</th>
-                  <td>£35 / £40</td>
+                  <td>{formatGBP(HOURLY_RATE_GBP.GCSE)} / {formatGBP(HOURLY_RATE_GBP["A-level"])}</td>
                   <td>Our published prices</td>
                 </tr>
                 <tr>
                   <th scope="row">Average private tutor in Newcastle</th>
-                  <td>About £28.50</td>
-                  <td>2026 regional average</td>
+                  <td>About £34</td>
+                  <td>Illustrative average</td>
                 </tr>
                 <tr>
                   <th scope="row">Experienced maths specialists</th>
-                  <td>£30 to £45</td>
-                  <td>Published bands</td>
+                  <td>£40 to £50</td>
+                  <td>Illustrative</td>
                 </tr>
                 <tr>
                   <th scope="row">Online maths platforms</th>
-                  <td>Roughly £26 to £47</td>
-                  <td>Newcastle listings</td>
+                  <td>£30 to £45</td>
+                  <td>Illustrative</td>
                 </tr>
                 <tr>
                   <th scope="row">Freelance tutors on directories</th>
-                  <td>Roughly £10 to £40</td>
-                  <td>Directory listings</td>
+                  <td>£15 to £40</td>
+                  <td>Illustrative</td>
                 </tr>
               </tbody>
             </table>
@@ -418,8 +448,7 @@ export default function Home() {
             </table>
           </div>
           <p className="mt-4 text-sm text-muted">
-            Based on published listings for Newcastle maths tutors, checked on 4 December 2026. Listings change, so check
-            current prices before you book.
+            Illustrative comparison for this demonstration website. Not real listings.
           </p>
         </div>
       </Reveal>
@@ -428,7 +457,7 @@ export default function Home() {
       <Reveal as="section" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16" id="reviews">
         <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:items-center">
           <div>
-            <h2 className="text-3xl sm:text-4xl">What families say</h2>
+            <h2 className="text-3xl sm:text-4xl">What families are saying</h2>
             <p className="mt-4 text-lg text-muted">Feedback from families who have worked with Clear Maths.</p>
             <Image
               src="/images/section-reviews.png"
@@ -439,16 +468,9 @@ export default function Home() {
               className="mt-6 h-auto w-full rounded-3xl"
             />
           </div>
-          <ul className="grid gap-5">
-            {REVIEWS.map((review) => (
-              <li key={review.name} className="card card-hover p-6">
-                <blockquote>
-                  <p className="text-lg">&ldquo;{review.text}&rdquo;</p>
-                </blockquote>
-                <p className="mt-4 font-semibold">{review.name}</p>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <Testimonials reviews={REVIEWS} />
+          </div>
         </div>
       </Reveal>
 

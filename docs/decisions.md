@@ -36,10 +36,11 @@ Each decision lists what I chose, what I considered, and the trade-offs. Scope c
 - **Pros:** fully on-brand, keyboard accessible, unit tested.
 - **Cons:** the estimate is simple: no block discounts, no travel fee. Both are open decisions in the PRD.
 
-## Images: AI-generated (OpenAI GPT Image 2.6 through Higgsfield), eight images
+## Images: AI-generated (OpenAI GPT Image 2.6 through Higgsfield), eight images, three showing people
 
 - **Tool:** Higgsfield via the connector on the account. Default model `gpt_image_2_6`, 1K resolution, medium quality.
 - **Cost:** each image was quoted at 1 credit before generating. Eight images, about 8 credits. The account had 3,000 credits.
+- **Revision:** the hero and the two lesson images first showed hands and objects only. They were regenerated with a teenage student and an adult tutor in the same style (3 more credits). The client's asset-pack photos are abstract circles, so they were not used.
 - **Style:** natural daylight, teal and warm yellow accents, no faces, no readable text, no logos. This avoids identifiable children and keeps the set consistent.
 - **Gap against your answer:** you asked for royalty-free photos first, with AI images for gaps. I did not source royalty-free photos in this build. All eight images are AI-generated. I can swap any of them for royalty-free photos, but each download needs your approval (filename, source and size).
 - **Client photos:** not used. The four files in the asset pack are abstract coloured circles, not tutoring images.

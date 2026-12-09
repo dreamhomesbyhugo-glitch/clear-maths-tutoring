@@ -8,8 +8,8 @@ export const FORMATS = ["online", "home"] as const;
 export type Format = (typeof FORMATS)[number];
 
 export const HOURLY_RATE_GBP: Record<Level, number> = {
-  GCSE: 35,
-  "A-level": 40,
+  GCSE: 28,
+  "A-level": 35,
 };
 
 export const FIRST_LESSON_FREE = true;
