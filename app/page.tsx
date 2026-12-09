@@ -480,6 +480,9 @@ export default function Home() {
         <p className="mt-4 max-w-3xl text-lg text-muted">
           Work out the cost of a term, then tell us about your child. We will call or email you within one working day.
         </p>
+        <p className="mt-6 inline-block rounded-full bg-accent px-6 py-2 font-serif text-2xl font-bold text-primary sm:text-3xl">
+          Book Your Free Lesson TODAY!
+        </p>
         <div className="mt-10">
           <EnquireSection />
         </div>
@@ -504,13 +507,35 @@ export default function Home() {
           </div>
           <Image
             src="/images/section-enquiry.png"
-            alt="A small whiteboard with a hand-drawn graph in a quiet study room"
+            alt="A stressed student seen from behind, head bowed over a desk with one hand in his hair"
             width={1168}
             height={880}
             sizes="(min-width: 768px) 40vw, 100vw"
             className="h-auto w-full rounded-2xl"
           />
         </div>
+      </Reveal>
+
+      {/* 11. Results banner */}
+      <Reveal as="section" className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 md:pb-20">
+        <figure className="relative overflow-hidden rounded-3xl">
+          <Image
+            src="/images/closing-results.png"
+            alt="A tutor hugs a smiling, teary-eyed student who holds up a maths test marked PASS and A+"
+            width={1168}
+            height={880}
+            sizes="(min-width: 1024px) 1152px, 100vw"
+            className="h-auto w-full"
+          />
+          <figcaption className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,rgba(31,78,95,0.92),rgba(31,78,95,0))] p-6 sm:p-10">
+            <p className="font-serif text-3xl text-white sm:text-5xl">We Deliver Results That Matter</p>
+          </figcaption>
+        </figure>
+        <p className="mt-6 text-center">
+          <span className="inline-block rounded-full bg-accent px-6 py-2 font-serif text-2xl font-bold text-primary sm:text-3xl">
+            Book Your Free Lesson TODAY!
+          </span>
+        </p>
       </Reveal>
     </>
   );

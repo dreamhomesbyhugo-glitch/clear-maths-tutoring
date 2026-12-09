@@ -36,10 +36,12 @@ Each decision lists what I chose, what I considered, and the trade-offs. Scope c
 - **Pros:** fully on-brand, keyboard accessible, unit tested.
 - **Cons:** the estimate is simple: no block discounts, no travel fee. Both are open decisions in the PRD.
 
-## Images: AI-generated (OpenAI GPT Image 2.6 through Higgsfield), eight images, three showing people
+## Images: AI-generated (OpenAI GPT Image 2.6 through Higgsfield), nine images, five showing people
 
 - **Tool:** Higgsfield via the connector on the account. Default model `gpt_image_2_6`, 1K resolution, medium quality.
 - **Cost:** each image was quoted at 1 credit before generating. Eight images, about 8 credits. The account had 3,000 credits.
+- **Closing call-to-action picture:** the original whiteboard picture was recreated with a stressed student seen from behind at the desk. The original photo was uploaded as a reference so the room, framing and lighting stay the same. About 1 credit.
+- **Closing banner:** a ninth image (a tutor hugging a student who holds a test marked PASS and A+) was added under the closing call to action, with the headline "We Deliver Results That Matter" overlaid as live text. About 1 credit.
 - **Revision:** the hero and the two lesson images first showed hands and objects only. They were regenerated with a teenage student and an adult tutor in the same style (3 more credits). The client's asset-pack photos are abstract circles, so they were not used.
 - **Style:** natural daylight, teal and warm yellow accents, no faces, no readable text, no logos. This avoids identifiable children and keeps the set consistent.
 - **Gap against your answer:** you asked for royalty-free photos first, with AI images for gaps. I did not source royalty-free photos in this build. All eight images are AI-generated. I can swap any of them for royalty-free photos, but each download needs your approval (filename, source and size).
