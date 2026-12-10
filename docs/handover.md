@@ -24,7 +24,7 @@ Changes are made in the code and published by pushing to GitHub. Vercel rebuilds
 1. **Client inbox:** the address in `LEAD_INBOX_EMAIL`, sent through Resend.
 2. **Test capture:** the URL in `LEAD_CAPTURE_URL` (default in `lib/leads.ts`). It receives the same lead as JSON.
 
-A lead counts as delivered only if both succeed. If either fails, the visitor sees an error with the phone number and keeps their entries.
+A lead counts as delivered only if both succeed. If either fails, the visitor sees an error with the phone number and keeps their entries. The inbox email is sent even when capture fails, so a retry can create a duplicate in the client inbox (see Support and known limits).
 
 ## Environment variables
 
@@ -67,4 +67,5 @@ The following accounts are needed. Passwords are not stored in this repository.
 - **Owner:** the builder of this project, who maintains the repository and the Vercel project.
 - **Not implemented:** rate limiting on the enquiry form, a database of leads (leads are only emailed and posted to the capture endpoint), and a CMS.
 - **Illustrative content:** the results figures, reviews and business details are fictional. Label or replace them before real use.
-- **Comparison data:** the price comparison is based on listings checked on 4 December 2026. Recheck before publishing.
+- **Comparison data:** the competitor prices and value figures are illustrative, not real listings. The page labels them as illustrative. Replace them with checked figures before real use.
+- **Duplicate lead risk:** the inbox email is sent before the capture request. If capture fails, the visitor sees an error and may resubmit, so the client inbox can receive a second copy of the same lead. Fix by sending capture first and the inbox email only on success.
